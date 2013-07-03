@@ -11,7 +11,7 @@ BuildArch: noarch
 
 Requires: python >= 2.6.6
 
-%define pyname %(echo %name | sed -e 's/-/_/g')
+%define pyname argparse
 
 %description
 This package contains argparse, from commit %commit, branch %branch
