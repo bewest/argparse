@@ -11,6 +11,8 @@ BuildArch: noarch
 
 Requires: python >= 2.6.6
 
+%define pyname %(echo %name | sed -e 's/-/_/g')
+
 %description
 This package contains argparse, from commit %commit, branch %branch
 
@@ -34,8 +36,8 @@ echo "Building"
 echo "Installing"
 ls
 pwd
-mkdir -p $RPM_BUILD_ROOT/%{python_sitelib}/%source_dir_name
-cp -r %source_dir_name/argparse.py $RPM_BUILD_ROOT/%{python_sitelib}/%source_dir_name
+mkdir -p $RPM_BUILD_ROOT/%{python_sitelib}/%pyname
+cp -r %source_dir_name/argparse.py $RPM_BUILD_ROOT/%{python_sitelib}/%pyname
 rm -fr $RPM_BUILD_ROOT/%{python_sitelib}/%source_dir_name/test
 
 # Install applications
@@ -45,5 +47,5 @@ mkdir -p $RPM_BUILD_ROOT/usr/bin
 
 %files
 %defattr(-,root,root)
-%{python_sitelib}/%source_dir_name
+%{python_sitelib}/%pyname
 
